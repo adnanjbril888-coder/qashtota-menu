@@ -9,114 +9,106 @@
             --primary: #2d5a27;
             --gold: #c5a059;
             --light: #fdfaf5;
-            --text: #2c2c2c;
+            --text: #333;
             --price: #d35400;
         }
-        * { box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--light);
+            background-color: var(--light);
             color: var(--text);
             margin: 0;
             padding-bottom: 50px;
         }
         header {
             background: var(--primary);
-            color: #fff;
+            color: white;
             text-align: center;
-            padding: 28px 16px;
+            padding: 36px 20px;
             border-bottom: 5px solid var(--gold);
         }
-        header h1 { margin: 0; font-size: 1.6rem; }
-        header p { margin: 8px 0 0; color: var(--gold); font-weight: bold; }
-        .container { max-width: 720px; margin: auto; padding: 16px; }
-        .search-box input {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1.5px solid #ddd;
-            font-size: 1rem;
-            margin-bottom: 12px;
-        }
-        .tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 8px;
-            margin-bottom: 16px;
-        }
-        .tab {
-            background: #fff;
-            border: 1px solid var(--gold);
-            color: var(--primary);
-            padding: 8px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            white-space: nowrap;
+        .hero-title { margin: 0; font-size: 1.5rem; line-height: 1.4; }
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--gold);
             font-weight: bold;
-            font-size: 0.9rem;
+            margin-top: 12px;
+            display: inline-block;
+            padding: 4px 18px;
+            border-bottom: 2px solid var(--gold);
         }
-        .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-        .section-title {
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+        .section-heading {
             color: var(--primary);
-            border-right: 5px solid var(--gold);
-            padding-right: 10px;
-            margin: 22px 0 10px;
             font-size: 1.2rem;
+            margin: 26px 0 12px;
+            padding-right: 10px;
+            border-right: 5px solid var(--primary);
         }
-        .item {
-            background: #fff;
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 10px;
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-right: 6px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .card-top {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            align-items: baseline;
+            gap: 12px;
         }
-        .item-name { font-weight: bold; font-size: 1rem; }
-        .item-sub { font-size: 0.85rem; color: #666; }
-        .item-right { display: flex; align-items: center; gap: 10px; }
-        .price {
-            background: #fff5ee;
-            color: var(--price);
-            border: 1px solid #ffe4d3;
-            padding: 5px 10px;
-            border-radius: 8px;
+        .service-card h3 { color: var(--primary); margin: 0; font-size: 1.05rem; }
+        .sub-en { font-size: 0.85rem; color: #777; margin-top: 4px; }
+        .price-tag {
+            display: inline-block;
+            margin-top: 8px;
             font-weight: bold;
-            white-space: nowrap;
+            color: var(--price);
+            background: #fff5ee;
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid #ffe4d3;
+            align-self: flex-start;
             font-size: 0.9rem;
         }
-        .order-btn {
+        .btn-order {
+            display: block;
+            width: 100%;
             background: var(--primary);
-            color: #fff;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
             text-decoration: none;
-            padding: 7px 11px;
-            border-radius: 8px;
-            font-size: 0.85rem;
             font-weight: bold;
-            white-space: nowrap;
+            margin-top: 12px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+            color: #777;
+            border-top: 1px solid #ddd;
+            margin-top: 25px;
         }
     </style>
 </head>
 <body>
 <header>
-    <h1>Qashtota Corner 🍨</h1>
-    <p>تجربة ستغير مفهومك عن الحلويات</p>
+    <h1 class="hero-title">Qashtota Corner 🍨</h1>
+    <div class="hero-sub">تجربة ستغير مفهومك عن الحلويات</div>
 </header>
-<div class="container">
-    <div class="search-box">
-        <input id="searchInput" type="text" placeholder="ابحث عن صنف (مثال: مانجو، كريب، موخيتو)...">
-    </div>
-    <div class="tabs" id="tabs"></div>
-    <div id="menuContainer"></div>
-</div>
-
+<div class="container" id="app"></div>
+<footer>منيو ركن القشطوطة — الطلب عبر واتساب</footer>
 <script>
 const PHONE = "22242551979";
-const MENU = [
-    { cat: "قشطوطة", items: [
+const SECTIONS = [
+    ["قشطوطة", [
         ["قشطوطة", "Qashtota", "150 MRU"],
         ["قشطوطة مانجو", "Qashtota Mango", "150 MRU"],
         ["قشطوطة فراولة", "Qashtota Fraise", "150 MRU"],
@@ -132,8 +124,8 @@ const MENU = [
         ["قشطوطة بيستاشيو", "Qashtota Pistache", "200 MRU"],
         ["قشطوطة مكسرات", "Qashtota Noix", "200 MRU"],
         ["قشطوطة دبي", "Qashtota Dubaï", "300 MRU"]
-    ]},
-    { cat: "آيس قشطوطة", items: [
+    ]],
+    ["قشطوطة آيس كريم", [
         ["آيس قشطوطة مانجو", "Ice Qashtota Mango", "250 MRU"],
         ["آيس قشطوطة فراولة", "Ice Qashtota Fraise", "250 MRU"],
         ["آيس قشطوطة موز", "Ice Qashtota Banane", "250 MRU"],
@@ -142,8 +134,8 @@ const MENU = [
         ["آيس قشطوطة لوتس", "Ice Qashtota Lotus", "250 MRU"],
         ["آيس قشطوطة كراميل", "Ice Qashtota Caramel", "250 MRU"],
         ["آيس قشطوطة بيستاشيو", "Ice Qashtota Pistache", "300 MRU"]
-    ]},
-    { cat: "اختراعات", items: [
+    ]],
+    ["اختراعات ركن القشطوطة", [
         ["الكشري الحلو", "Koshari Dessert", "170 MRU"],
         ["كنافة بالقشطة", "Kunafa à la crème", "150 MRU"],
         ["بسبوسة", "Basbousa", "70 MRU"],
@@ -152,8 +144,8 @@ const MENU = [
         ["سلطة فواكه", "Salade de Fruits", "150 MRU"],
         ["سلطة فواكه آيس كريم", "Salade Fruits & Glace", "200 MRU"],
         ["صينية كنافة بالقشطة (8 أشخاص)", "Plat Complet Kunafa", "1200 MRU"]
-    ]},
-    { cat: "أرز بلبن", items: [
+    ]],
+    ["أرز بلبن", [
         ["أرز بلبن", "Riz au lait", "70 MRU"],
         ["أرز بلبن شوكولاتة", "Riz au lait Chocolat", "100 MRU"],
         ["أرز بلبن لوتس", "Riz au lait Lotus", "100 MRU"],
@@ -163,16 +155,16 @@ const MENU = [
         ["أرز بلبن مانجو", "Riz au lait Mango", "120 MRU"],
         ["أرز بلبن بيستاشيو", "Riz au lait Pistache", "130 MRU"],
         ["أرز بلبن مكسرات", "Riz au lait Noix", "130 MRU"]
-    ]},
-    { cat: "تشيز كيك", items: [
+    ]],
+    ["تشيز كيك", [
         ["تشيز كيك شوكولاتة", "Cheesecake Chocolat", "100 MRU"],
         ["تشيز كيك كراميل", "Cheesecake Caramel", "100 MRU"],
         ["تشيز كيك لوتس", "Cheesecake Lotus", "100 MRU"],
         ["تشيز كيك فراولة", "Cheesecake Fraise", "100 MRU"],
         ["تشيز كيك مانجو", "Cheesecake Mango", "100 MRU"],
         ["تشيز كيك بيستاشيو", "Cheesecake Pistache", "150 MRU"]
-    ]},
-    { cat: "آيس كريم", items: [
+    ]],
+    ["آيس كريم", [
         ["آيس كريم شوكولاتة", "Crème Glacé Chocolat", "100 MRU"],
         ["آيس كريم فانيليا", "Crème Glacé Vanille", "100 MRU"],
         ["آيس كريم كراميل", "Crème Glacé Caramel", "100 MRU"],
@@ -181,8 +173,8 @@ const MENU = [
         ["آيس كريم مانجو", "Crème Glacé Mango", "100 MRU"],
         ["آيس كريم لوتس", "Crème Glacé Lotus", "100 MRU"],
         ["آيس كريم بيستاشيو", "Crème Glacé Pistache", "100 MRU"]
-    ]},
-    { cat: "كريب", items: [
+    ]],
+    ["كريب", [
         ["كريب نوتيلا", "Crêpe Nutella", "150 MRU"],
         ["كريب لوتس", "Crêpe Lotus", "150 MRU"],
         ["كريب كراميل", "Crêpe Caramel", "150 MRU"],
@@ -192,8 +184,8 @@ const MENU = [
         ["كريب فواكه", "Crêpe Fruits", "300 MRU"],
         ["كريب قشطوطة", "Crêpe Qashtuta", "300 MRU"],
         ["كريب دبي", "Crêpe Dubaï", "300 MRU"]
-    ]},
-    { cat: "عصائر", items: [
+    ]],
+    ["عصائر طبيعية", [
         ["عصير أفوكادو", "Jus d'avocat", "100 MRU"],
         ["عصير موز", "Jus de Banane", "100 MRU"],
         ["عصير مانجو", "Jus de Mango", "100 MRU"],
@@ -207,8 +199,8 @@ const MENU = [
         ["زنجبيل بالعسل", "Gingembre au miel", "150 MRU"],
         ["كوكتيل", "Cocktail", "150 MRU"],
         ["كوكتيل ركن القشطوطة", "Cocktail Qashtota Corner", "250 MRU"]
-    ]},
-    { cat: "ميلك شيك وموخيتو", items: [
+    ]],
+    ["ميلك شيك وموخيتو", [
         ["ميلك شيك شوكولاتة", "Milkshake Chocolat", "150 MRU"],
         ["ميلك شيك أوريو", "Milkshake Oreo", "150 MRU"],
         ["ميلك شيك كندر", "Milkshake Kinder", "150 MRU"],
@@ -225,8 +217,8 @@ const MENU = [
         ["موخيتو فراولة", "Mojito Fraise", "150 MRU"],
         ["موخيتو مانجو", "Mojito Mango", "150 MRU"],
         ["موخيتو كيوي", "Mojito Kiwi", "150 MRU"]
-    ]},
-    { cat: "قهوة ومشروبات ساخنة", items: [
+    ]],
+    ["آيس كوفي ومشروبات ساخنة", [
         ["آيس كوفي", "Ice Coffee", "100 MRU"],
         ["آيس سبانش لاتيه", "Ice Spanish Latte", "120 MRU"],
         ["آيس لاتيه كراميل", "Ice Latte Caramel", "120 MRU"],
@@ -243,58 +235,21 @@ const MENU = [
         ["زنجبيل", "Ginger", "50 MRU"],
         ["كابتشينو", "Cappuccino", "80 MRU"],
         ["شوكولاتة ساخنة", "Chocolat Chaud", "80 MRU"]
-    ]}
+    ]]
 ];
-
-let activeCat = "الكل";
-const tabsEl = document.getElementById("tabs");
-const menuEl = document.getElementById("menuContainer");
-const searchEl = document.getElementById("searchInput");
-
-function renderTabs() {
-    const cats = ["الكل", ...MENU.map(m => m.cat)];
-    tabsEl.innerHTML = cats.map(c =>
-        `<button class="tab ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
-    ).join("");
-}
-
-function setCat(c) {
-    activeCat = c;
-    renderTabs();
-    renderMenu();
-}
-
-function renderMenu() {
-    const q = searchEl.value.trim().toLowerCase();
-    let html = "";
-    MENU.forEach(sec => {
-        if (activeCat !== "الكل" && sec.cat !== activeCat) return;
-        const filtered = sec.items.filter(([ar, en]) =>
-            ar.toLowerCase().includes(q) || en.toLowerCase().includes(q)
-        );
-        if (!filtered.length) return;
-        html += `<h2 class="section-title">${sec.cat}</h2>`;
-        filtered.forEach(([ar, en, price]) => {
-            const msg = encodeURIComponent(`السلام عليكم، أرغب بطلب: ${ar} (${price})`);
-            html += `
-            <div class="item">
-                <div>
-                    <div class="item-name">${ar}</div>
-                    <div class="item-sub">${en}</div>
-                </div>
-                <div class="item-right">
-                    <span class="price">${price}</span>
-                    <a class="order-btn" target="_blank" href="https://wa.me/${PHONE}?text=${msg}">اطلب</a>
-                </div>
-            </div>`;
-        });
-    });
-    menuEl.innerHTML = html || "<p>لا توجد نتائج مطابقة.</p>";
-}
-
-searchEl.addEventListener("input", renderMenu);
-renderTabs();
-renderMenu();
+const app = document.getElementById("app");
+app.innerHTML = SECTIONS.map(([title, items]) =>
+    `<h2 class="section-heading">${title}</h2>` +
+    items.map(([ar, en, price]) => {
+        const msg = encodeURIComponent(`السلام عليكم، أرغب بطلب: ${ar} (${price})`);
+        return `<div class="service-card">
+            <div class="card-top"><h3>${ar}</h3></div>
+            <div class="sub-en">${en}</div>
+            <span class="price-tag">السعر: ${price}</span>
+            <a href="https://wa.me/${PHONE}?text=${msg}" class="btn-order">اطلب الآن</a>
+        </div>`;
+    }).join("")
+).join("");
 </script>
 </body>
 </html>
