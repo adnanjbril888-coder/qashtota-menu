@@ -3,253 +3,571 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Qashtota Corner - منيو ركن القشطوطة</title>
+    <title>Qashtota Corner | ركن القشطوطة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #2d5a27;
-            --gold: #c5a059;
-            --light: #fdfaf5;
-            --text: #333;
-            --price: #d35400;
+            --bg: #fff8f2;
+            --surface: #ffffff;
+            --primary: #4a2028;      /* عنابي شوكولاتة فخم */
+            --primary-light: #6e313c;
+            --accent: #d9822b;       /* كراميل ذهبي */
+            --accent-soft: #fff1e0;
+            --text: #2e1d20;
+            --muted: #7c676b;
+            --border: #f0dfd1;
+            --wa: #1f9d55;
+            --radius: 20px;
+            --shadow: 0 10px 25px rgba(74, 32, 40, 0.08);
         }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--light);
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
             color: var(--text);
             margin: 0;
-            padding-bottom: 50px;
+            padding-bottom: 60px;
+            background-image: radial-gradient(#f3dfd0 0.7px, transparent 0.7px);
+            background-size: 20px 20px;
         }
+
+        /* الهيدر الفخم */
         header {
-            background: var(--primary);
-            color: white;
+            background: linear-gradient(135deg, #3b171e 0%, #5c2630 55%, #8a3f46 100%);
+            color: #fff;
             text-align: center;
-            padding: 36px 20px;
-            border-bottom: 5px solid var(--gold);
+            padding: 36px 20px 46px;
+            border-bottom-left-radius: 36px;
+            border-bottom-right-radius: 36px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(59, 23, 30, 0.25);
         }
-        .hero-title { margin: 0; font-size: 1.5rem; line-height: 1.4; }
-        .hero-sub {
-            font-size: 1.15rem;
-            color: var(--gold);
-            font-weight: bold;
-            margin-top: 12px;
+
+        header::before, header::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 224, 186, 0.08);
+            pointer-events: none;
+        }
+        header::before { width: 180px; height: 180px; top: -60px; right: -40px; }
+        header::after { width: 140px; height: 140px; bottom: -50px; left: -30px; }
+
+        .logo-wrap {
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 3px solid rgba(255, 209, 148, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            font-size: 2.6rem;
+        }
+
+        .logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .tagline {
             display: inline-block;
-            padding: 4px 18px;
-            border-bottom: 2px solid var(--gold);
+            margin-top: 10px;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 214, 165, 0.45);
+            color: #ffe2b8;
+            font-weight: 500;
+            font-size: 1rem;
         }
-        .container { padding: 20px; max-width: 600px; margin: auto; }
-        .section-heading {
+
+        /* شريط الأقسام العلوي */
+        .nav-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 248, 242, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 14px;
+            margin-top: -18px;
+        }
+
+        .nav-scroll {
+            max-width: 780px;
+            margin: auto;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-scroll::-webkit-scrollbar { display: none; }
+
+        .nav-pill {
+            text-decoration: none;
+            background: #fff;
             color: var(--primary);
-            font-size: 1.2rem;
-            margin: 26px 0 12px;
-            padding-right: 10px;
-            border-right: 5px solid var(--primary);
+            border: 1.5px solid var(--border);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.2s ease;
+            box-shadow: 0 3px 8px rgba(74, 32, 40, 0.05);
         }
-        .service-card {
-            background: white;
-            border-radius: 15px;
-            padding: 16px 20px;
-            margin-bottom: 12px;
-            border-right: 6px solid var(--gold);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+
+        .nav-pill:hover, .nav-pill.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .container {
+            max-width: 780px;
+            margin: auto;
+            padding: 10px 16px 20px;
+        }
+
+        .section-block {
+            margin-top: 28px;
+            scroll-margin-top: 72px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            border: 1px solid #f4d3aa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to left, #e6c6a8, transparent);
+            border-radius: 2px;
+        }
+
+        /* شبكة البطاقات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(74, 32, 40, 0.12);
+        }
+
+        /* مكان الصورة */
+        .img-box {
+            width: 88px;
+            height: 88px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fff1e0, #f7dfcf);
+            border: 1.5px dashed #e2bfa0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .img-placeholder {
+            font-size: 2rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card-body {
+            flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
+            gap: 4px;
         }
-        .card-top {
+
+        .item-title {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .item-en {
+            font-size: 0.8rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-footer {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
+            gap: 8px;
+            margin-top: 6px;
         }
-        .service-card h3 { color: var(--primary); margin: 0; font-size: 1.05rem; }
-        .sub-en { font-size: 0.85rem; color: #777; margin-top: 4px; }
-        .price-tag {
-            display: inline-block;
-            margin-top: 8px;
-            font-weight: bold;
-            color: var(--price);
-            background: #fff5ee;
-            padding: 4px 12px;
-            border-radius: 8px;
-            border: 1px solid #ffe4d3;
-            align-self: flex-start;
-            font-size: 0.9rem;
-        }
-        .btn-order {
-            display: block;
-            width: 100%;
-            background: var(--primary);
-            color: white;
-            text-align: center;
-            padding: 10px;
+
+        .price-pill {
+            background: var(--accent-soft);
+            color: #b55d12;
+            border: 1px solid #f4d2ad;
+            font-weight: 800;
+            font-size: 0.88rem;
+            padding: 4px 10px;
             border-radius: 10px;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: 12px;
-            font-size: 0.95rem;
-            box-sizing: border-box;
+            white-space: nowrap;
         }
+
+        .order-btn {
+            text-decoration: none;
+            background: var(--wa);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 6px 12px;
+            border-radius: 10px;
+            white-space: nowrap;
+            transition: 0.2s ease;
+        }
+
+        .order-btn:hover { background: #188246; }
+
         footer {
             text-align: center;
-            padding: 25px;
+            margin-top: 40px;
+            padding: 22px 16px;
+            color: var(--muted);
             font-size: 0.9rem;
-            color: #777;
-            border-top: 1px solid #ddd;
-            margin-top: 25px;
+            border-top: 1px dashed #e2cbb9;
+        }
+
+        footer strong { color: var(--primary); }
+
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; }
+            .img-box { width: 82px; height: 82px; }
         }
     </style>
 </head>
 <body>
+
 <header>
-    <h1 class="hero-title">Qashtota Corner 🍨</h1>
-    <div class="hero-sub">تجربة ستغير مفهومك عن الحلويات</div>
+    <!-- غيّر logo.jpg باسم شعارك إذا رفعته -->
+    <div class="logo-wrap">
+        <img src="images/logo.jpg" alt="Qashtota Corner" onerror="this.style.display='none'; this.parentElement.textContent='🍨';">
+    </div>
+    <h1>Qashtota Corner</h1>
+    <div class="tagline">تجربة ستغير مفهومك عن الحلويات ✨</div>
 </header>
-<div class="container" id="app"></div>
-<footer>منيو ركن القشطوطة — الطلب عبر واتساب</footer>
+
+<div class="nav-wrap">
+    <nav class="nav-scroll" id="navTabs"></nav>
+</div>
+
+<main class="container" id="menuApp"></main>
+
+<footer>
+    <strong>Qashtota Corner</strong> — منيو إلكتروني والطلب مباشر عبر واتساب
+</footer>
+
 <script>
 const PHONE = "22242551979";
-const SECTIONS = [
-    ["قشطوطة", [
-        ["قشطوطة", "Qashtota", "150 MRU"],
-        ["قشطوطة مانجو", "Qashtota Mango", "150 MRU"],
-        ["قشطوطة فراولة", "Qashtota Fraise", "150 MRU"],
-        ["قشطوطة موز", "Qashtota Banane", "150 MRU"],
-        ["قشطوطة تفاح", "Qashtota Pommes", "150 MRU"],
-        ["قشطوطة أناناس", "Qashtota Ananas", "150 MRU"],
-        ["قشطوطة فواكه", "Qashtota Fruits", "200 MRU"],
-        ["قشطوطة شوكولاتة", "Qashtota Chocolat", "150 MRU"],
-        ["قشطوطة كندر", "Qashtota Kinder", "200 MRU"],
-        ["قشطوطة لوتس", "Qashtota Lotus", "150 MRU"],
-        ["قشطوطة كراميل", "Qashtota Caramel", "150 MRU"],
-        ["قشطوطة كرانشي", "Qashtota Crunchy", "180 MRU"],
-        ["قشطوطة بيستاشيو", "Qashtota Pistache", "200 MRU"],
-        ["قشطوطة مكسرات", "Qashtota Noix", "200 MRU"],
-        ["قشطوطة دبي", "Qashtota Dubaï", "300 MRU"]
-    ]],
-    ["قشطوطة آيس كريم", [
-        ["آيس قشطوطة مانجو", "Ice Qashtota Mango", "250 MRU"],
-        ["آيس قشطوطة فراولة", "Ice Qashtota Fraise", "250 MRU"],
-        ["آيس قشطوطة موز", "Ice Qashtota Banane", "250 MRU"],
-        ["آيس قشطوطة شوكولاتة", "Ice Qashtota Chocolat", "250 MRU"],
-        ["آيس قشطوطة فانيليا", "Ice Qashtota Vanille", "250 MRU"],
-        ["آيس قشطوطة لوتس", "Ice Qashtota Lotus", "250 MRU"],
-        ["آيس قشطوطة كراميل", "Ice Qashtota Caramel", "250 MRU"],
-        ["آيس قشطوطة بيستاشيو", "Ice Qashtota Pistache", "300 MRU"]
-    ]],
-    ["اختراعات ركن القشطوطة", [
-        ["الكشري الحلو", "Koshari Dessert", "170 MRU"],
-        ["كنافة بالقشطة", "Kunafa à la crème", "150 MRU"],
-        ["بسبوسة", "Basbousa", "70 MRU"],
-        ["كيكة دبي", "Cake Dubaï", "300 MRU"],
-        ["القنبلة", "Bombe sucrée", "300 MRU"],
-        ["سلطة فواكه", "Salade de Fruits", "150 MRU"],
-        ["سلطة فواكه آيس كريم", "Salade Fruits & Glace", "200 MRU"],
-        ["صينية كنافة بالقشطة (8 أشخاص)", "Plat Complet Kunafa", "1200 MRU"]
-    ]],
-    ["أرز بلبن", [
-        ["أرز بلبن", "Riz au lait", "70 MRU"],
-        ["أرز بلبن شوكولاتة", "Riz au lait Chocolat", "100 MRU"],
-        ["أرز بلبن لوتس", "Riz au lait Lotus", "100 MRU"],
-        ["أرز بلبن كراميل", "Riz au lait Caramel", "100 MRU"],
-        ["أرز بلبن موز", "Riz au lait Banane", "100 MRU"],
-        ["أرز بلبن فراولة", "Riz au lait Fraise", "100 MRU"],
-        ["أرز بلبن مانجو", "Riz au lait Mango", "120 MRU"],
-        ["أرز بلبن بيستاشيو", "Riz au lait Pistache", "130 MRU"],
-        ["أرز بلبن مكسرات", "Riz au lait Noix", "130 MRU"]
-    ]],
-    ["تشيز كيك", [
-        ["تشيز كيك شوكولاتة", "Cheesecake Chocolat", "100 MRU"],
-        ["تشيز كيك كراميل", "Cheesecake Caramel", "100 MRU"],
-        ["تشيز كيك لوتس", "Cheesecake Lotus", "100 MRU"],
-        ["تشيز كيك فراولة", "Cheesecake Fraise", "100 MRU"],
-        ["تشيز كيك مانجو", "Cheesecake Mango", "100 MRU"],
-        ["تشيز كيك بيستاشيو", "Cheesecake Pistache", "150 MRU"]
-    ]],
-    ["آيس كريم", [
-        ["آيس كريم شوكولاتة", "Crème Glacé Chocolat", "100 MRU"],
-        ["آيس كريم فانيليا", "Crème Glacé Vanille", "100 MRU"],
-        ["آيس كريم كراميل", "Crème Glacé Caramel", "100 MRU"],
-        ["آيس كريم موز", "Crème Glacé Banane", "100 MRU"],
-        ["آيس كريم فراولة", "Crème Glacé Fraise", "100 MRU"],
-        ["آيس كريم مانجو", "Crème Glacé Mango", "100 MRU"],
-        ["آيس كريم لوتس", "Crème Glacé Lotus", "100 MRU"],
-        ["آيس كريم بيستاشيو", "Crème Glacé Pistache", "100 MRU"]
-    ]],
-    ["كريب", [
-        ["كريب نوتيلا", "Crêpe Nutella", "150 MRU"],
-        ["كريب لوتس", "Crêpe Lotus", "150 MRU"],
-        ["كريب كراميل", "Crêpe Caramel", "150 MRU"],
-        ["كريب كندر", "Crêpe Kinder", "200 MRU"],
-        ["كريب موز", "Crêpe Banane", "200 MRU"],
-        ["كريب مانجو", "Crêpe Mango", "250 MRU"],
-        ["كريب فواكه", "Crêpe Fruits", "300 MRU"],
-        ["كريب قشطوطة", "Crêpe Qashtuta", "300 MRU"],
-        ["كريب دبي", "Crêpe Dubaï", "300 MRU"]
-    ]],
-    ["عصائر طبيعية", [
-        ["عصير أفوكادو", "Jus d'avocat", "100 MRU"],
-        ["عصير موز", "Jus de Banane", "100 MRU"],
-        ["عصير مانجو", "Jus de Mango", "100 MRU"],
-        ["عصير فراولة", "Jus de Fraise", "100 MRU"],
-        ["عصير برتقال", "Jus d'orange", "100 MRU"],
-        ["عصير أناناس", "Jus d'ananas", "100 MRU"],
-        ["عصير تفاح", "Jus de Pomme", "100 MRU"],
-        ["ليمون", "Jus de Citron", "100 MRU"],
-        ["عصير بطيخ", "Jus de Pastèque", "100 MRU"],
-        ["عصير كيوي", "Jus de Kiwi", "150 MRU"],
-        ["زنجبيل بالعسل", "Gingembre au miel", "150 MRU"],
-        ["كوكتيل", "Cocktail", "150 MRU"],
-        ["كوكتيل ركن القشطوطة", "Cocktail Qashtota Corner", "250 MRU"]
-    ]],
-    ["ميلك شيك وموخيتو", [
-        ["ميلك شيك شوكولاتة", "Milkshake Chocolat", "150 MRU"],
-        ["ميلك شيك أوريو", "Milkshake Oreo", "150 MRU"],
-        ["ميلك شيك كندر", "Milkshake Kinder", "150 MRU"],
-        ["ميلك شيك فانيليا", "Milkshake Vanille", "150 MRU"],
-        ["ميلك شيك لوتس", "Milkshake Lotus", "150 MRU"],
-        ["ميلك شيك كراميل", "Milkshake Caramel", "150 MRU"],
-        ["ميلك شيك فراولة", "Milkshake Fraise", "150 MRU"],
-        ["ميلك شيك موز", "Milkshake Banane", "150 MRU"],
-        ["ميلك شيك مانجو", "Milkshake Mango", "150 MRU"],
-        ["ميلك شيك بيستاشيو", "Milkshake Pistache", "200 MRU"],
-        ["موخيتو كلاسيك", "Mojito Classique", "100 MRU"],
-        ["موخيتو كلاسيك بلو", "Mojito Classique Bleu", "100 MRU"],
-        ["موخيتو أناناس", "Mojito Ananas", "100 MRU"],
-        ["موخيتو فراولة", "Mojito Fraise", "150 MRU"],
-        ["موخيتو مانجو", "Mojito Mango", "150 MRU"],
-        ["موخيتو كيوي", "Mojito Kiwi", "150 MRU"]
-    ]],
-    ["آيس كوفي ومشروبات ساخنة", [
-        ["آيس كوفي", "Ice Coffee", "100 MRU"],
-        ["آيس سبانش لاتيه", "Ice Spanish Latte", "120 MRU"],
-        ["آيس لاتيه كراميل", "Ice Latte Caramel", "120 MRU"],
-        ["آيس لاتيه شوكولاتة", "Ice Latte Chocolate", "120 MRU"],
-        ["آيس لاتيه موز", "Ice Latte Banane", "120 MRU"],
-        ["آيس لاتيه لوتس", "Ice Latte Lotus", "120 MRU"],
-        ["آيس لاتيه كندر", "Ice Latte Kinder", "150 MRU"],
-        ["آيس لاتيه بيستاشيو", "Ice Latte Pistache", "150 MRU"],
-        ["إسبريسو", "Espresso", "50 MRU"],
-        ["ماكياتو", "Macchiato", "50 MRU"],
-        ["نص نص", "Nos Nos", "50 MRU"],
-        ["ليبتون", "Lipton", "50 MRU"],
-        ["ليبتون حليب", "Lipton Lait", "50 MRU"],
-        ["زنجبيل", "Ginger", "50 MRU"],
-        ["كابتشينو", "Cappuccino", "80 MRU"],
-        ["شوكولاتة ساخنة", "Chocolat Chaud", "80 MRU"]
-    ]]
+
+// الصيغة: [الاسم بالعربي, الاسم بالإنجليزي, السعر, اسم الصورة داخل مجلد images]
+const MENU_SECTIONS = [
+    {
+        id: "qashtota",
+        title: "قشطوطة",
+        icon: "🍰",
+        items: [
+            ["قشطوطة", "Qashtota", "150 MRU", "qashtota.jpg"],
+            ["قشطوطة مانجو", "Qashtota Mango", "150 MRU", "qashtota-mango.jpg"],
+            ["قشطوطة فراولة", "Qashtota Fraise", "150 MRU", "qashtota-fraise.jpg"],
+            ["قشطوطة موز", "Qashtota Banane", "150 MRU", "qashtota-banane.jpg"],
+            ["قشطوطة تفاح", "Qashtota Pommes", "150 MRU", "qashtota-pommes.jpg"],
+            ["قشطوطة أناناس", "Qashtota Ananas", "150 MRU", "qashtota-ananas.jpg"],
+            ["قشطوطة فواكه", "Qashtota Fruits", "200 MRU", "qashtota-fruits.jpg"],
+            ["قشطوطة شوكولاتة", "Qashtota Chocolat", "150 MRU", "qashtota-chocolat.jpg"],
+            ["قشطوطة كندر", "Qashtota Kinder", "200 MRU", "qashtota-kinder.jpg"],
+            ["قشطوطة لوتس", "Qashtota Lotus", "150 MRU", "qashtota-lotus.jpg"],
+            ["قشطوطة كراميل", "Qashtota Caramel", "150 MRU", "qashtota-caramel.jpg"],
+            ["قشطوطة كرانشي", "Qashtota Crunchy", "180 MRU", "qashtota-crunchy.jpg"],
+            ["قشطوطة بيستاشيو", "Qashtota Pistache", "200 MRU", "qashtota-pistache.jpg"],
+            ["قشطوطة مكسرات", "Qashtota Noix", "200 MRU", "qashtota-noix.jpg"],
+            ["قشطوطة دبي", "Qashtota Dubaï", "300 MRU", "qashtota-dubai.jpg"]
+        ]
+    },
+    {
+        id: "ice-qashtota",
+        title: "قشطوطة آيس كريم",
+        icon: "🍨",
+        items: [
+            ["آيس قشطوطة مانجو", "Ice Qashtota Mango", "250 MRU", "ice-q-mango.jpg"],
+            ["آيس قشطوطة فراولة", "Ice Qashtota Fraise", "250 MRU", "ice-q-fraise.jpg"],
+            ["آيس قشطوطة موز", "Ice Qashtota Banane", "250 MRU", "ice-q-banane.jpg"],
+            ["آيس قشطوطة شوكولاتة", "Ice Qashtota Chocolat", "250 MRU", "ice-q-chocolat.jpg"],
+            ["آيس قشطوطة فانيليا", "Ice Qashtota Vanille", "250 MRU", "ice-q-vanille.jpg"],
+            ["آيس قشطوطة لوتس", "Ice Qashtota Lotus", "250 MRU", "ice-q-lotus.jpg"],
+            ["آيس قشطوطة كراميل", "Ice Qashtota Caramel", "250 MRU", "ice-q-caramel.jpg"],
+            ["آيس قشطوطة بيستاشيو", "Ice Qashtota Pistache", "300 MRU", "ice-q-pistache.jpg"]
+        ]
+    },
+    {
+        id: "inventions",
+        title: "اختراعات ركن القشطوطة",
+        icon: "✨",
+        items: [
+            ["الكشري الحلو", "Koshari Dessert", "170 MRU", "koshari.jpg"],
+            ["كنافة بالقشطة", "Kunafa à la crème", "150 MRU", "kunafa.jpg"],
+            ["بسبوسة", "Basbousa", "70 MRU", "basbousa.jpg"],
+            ["كيكة دبي", "Cake Dubaï", "300 MRU", "cake-dubai.jpg"],
+            ["القنبلة", "Bombe sucrée", "300 MRU", "bombe.jpg"],
+            ["سلطة فواكه", "Salade de Fruits", "150 MRU", "salade-fruits.jpg"],
+            ["سلطة فواكه آيس كريم", "Salade Fruits & Glace", "200 MRU", "salade-glace.jpg"],
+            ["صينية كنافة بالقشطة (8 أشخاص)", "Plat Complet Kunafa", "1200 MRU", "kunafa-plat.jpg"]
+        ]
+    },
+    {
+        id: "riz",
+        title: "أرز بلبن",
+        icon: "🥣",
+        items: [
+            ["أرز بلبن", "Riz au lait", "70 MRU", "riz.jpg"],
+            ["أرز بلبن شوكولاتة", "Riz au lait Chocolat", "100 MRU", "riz-chocolat.jpg"],
+            ["أرز بلبن لوتس", "Riz au lait Lotus", "100 MRU", "riz-lotus.jpg"],
+            ["أرز بلبن كراميل", "Riz au lait Caramel", "100 MRU", "riz-caramel.jpg"],
+            ["أرز بلبن موز", "Riz au lait Banane", "100 MRU", "riz-banane.jpg"],
+            ["أرز بلبن فراولة", "Riz au lait Fraise", "100 MRU", "riz-fraise.jpg"],
+            ["أرز بلبن مانجو", "Riz au lait Mango", "120 MRU", "riz-mango.jpg"],
+            ["أرز بلبن بيستاشيو", "Riz au lait Pistache", "130 MRU", "riz-pistache.jpg"],
+            ["أرز بلبن مكسرات", "Riz au lait Noix", "130 MRU", "riz-noix.jpg"]
+        ]
+    },
+    {
+        id: "cheesecake",
+        title: "تشيز كيك",
+        icon: "🧁",
+        items: [
+            ["تشيز كيك شوكولاتة", "Cheesecake Chocolat", "100 MRU", "cheese-chocolat.jpg"],
+            ["تشيز كيك كراميل", "Cheesecake Caramel", "100 MRU", "cheese-caramel.jpg"],
+            ["تشيز كيك لوتس", "Cheesecake Lotus", "100 MRU", "cheese-lotus.jpg"],
+            ["تشيز كيك فراولة", "Cheesecake Fraise", "100 MRU", "cheese-fraise.jpg"],
+            ["تشيز كيك مانجو", "Cheesecake Mango", "100 MRU", "cheese-mango.jpg"],
+            ["تشيز كيك بيستاشيو", "Cheesecake Pistache", "150 MRU", "cheese-pistache.jpg"]
+        ]
+    },
+    {
+        id: "ice-cream",
+        title: "آيس كريم",
+        icon: "🍦",
+        items: [
+            ["آيس كريم شوكولاتة", "Crème Glacé Chocolat", "100 MRU", "glace-chocolat.jpg"],
+            ["آيس كريم فانيليا", "Crème Glacé Vanille", "100 MRU", "glace-vanille.jpg"],
+            ["آيس كريم كراميل", "Crème Glacé Caramel", "100 MRU", "glace-caramel.jpg"],
+            ["آيس كريم موز", "Crème Glacé Banane", "100 MRU", "glace-banane.jpg"],
+            ["آيس كريم فراولة", "Crème Glacé Fraise", "100 MRU", "glace-fraise.jpg"],
+            ["آيس كريم مانجو", "Crème Glacé Mango", "100 MRU", "glace-mango.jpg"],
+            ["آيس كريم لوتس", "Crème Glacé Lotus", "100 MRU", "glace-lotus.jpg"],
+            ["آيس كريم بيستاشيو", "Crème Glacé Pistache", "100 MRU", "glace-pistache.jpg"]
+        ]
+    },
+    {
+        id: "crepe",
+        title: "كريب",
+        icon: "🥞",
+        items: [
+            ["كريب نوتيلا", "Crêpe Nutella", "150 MRU", "crepe-nutella.jpg"],
+            ["كريب لوتس", "Crêpe Lotus", "150 MRU", "crepe-lotus.jpg"],
+            ["كريب كراميل", "Crêpe Caramel", "150 MRU", "crepe-caramel.jpg"],
+            ["كريب كندر", "Crêpe Kinder", "200 MRU", "crepe-kinder.jpg"],
+            ["كريب موز", "Crêpe Banane", "200 MRU", "crepe-banane.jpg"],
+            ["كريب مانجو", "Crêpe Mango", "250 MRU", "crepe-mango.jpg"],
+            ["كريب فواكه", "Crêpe Fruits", "300 MRU", "crepe-fruits.jpg"],
+            ["كريب قشطوطة", "Crêpe Qashtuta", "300 MRU", "crepe-qashtuta.jpg"],
+            ["كريب دبي", "Crêpe Dubaï", "300 MRU", "crepe-dubai.jpg"]
+        ]
+    },
+    {
+        id: "juice",
+        title: "عصائر طبيعية",
+        icon: "🍹",
+        items: [
+            ["عصير أفوكادو", "Jus d'avocat", "100 MRU", "jus-avocat.jpg"],
+            ["عصير موز", "Jus de Banane", "100 MRU", "jus-banane.jpg"],
+            ["عصير مانجو", "Jus de Mango", "100 MRU", "jus-mango.jpg"],
+            ["عصير فراولة", "Jus de Fraise", "100 MRU", "jus-fraise.jpg"],
+            ["عصير برتقال", "Jus d'orange", "100 MRU", "jus-orange.jpg"],
+            ["عصير أناناس", "Jus d'ananas", "100 MRU", "jus-ananas.jpg"],
+            ["عصير تفاح", "Jus de Pomme", "100 MRU", "jus-pomme.jpg"],
+            ["ليمون", "Jus de Citron", "100 MRU", "jus-citron.jpg"],
+            ["عصير بطيخ", "Jus de Pastèque", "100 MRU", "jus-pasteque.jpg"],
+            ["عصير كيوي", "Jus de Kiwi", "150 MRU", "jus-kiwi.jpg"],
+            ["زنجبيل بالعسل", "Gingembre au miel", "150 MRU", "jus-ginger.jpg"],
+            ["كوكتيل", "Cocktail", "150 MRU", "cocktail.jpg"],
+            ["كوكتيل ركن القشطوطة", "Cocktail Qashtota Corner", "250 MRU", "cocktail-qashtota.jpg"]
+        ]
+    },
+    {
+        id: "milkshake",
+        title: "ميلك شيك وموخيتو",
+        icon: "🥤",
+        items: [
+            ["ميلك شيك شوكولاتة", "Milkshake Chocolat", "150 MRU", "ms-chocolat.jpg"],
+            ["ميلك شيك أوريو", "Milkshake Oreo", "150 MRU", "ms-oreo.jpg"],
+            ["ميلك شيك كندر", "Milkshake Kinder", "150 MRU", "ms-kinder.jpg"],
+            ["ميلك شيك فانيليا", "Milkshake Vanille", "150 MRU", "ms-vanille.jpg"],
+            ["ميلك شيك لوتس", "Milkshake Lotus", "150 MRU", "ms-lotus.jpg"],
+            ["ميلك شيك كراميل", "Milkshake Caramel", "150 MRU", "ms-caramel.jpg"],
+            ["ميلك شيك فراولة", "Milkshake Fraise", "150 MRU", "ms-fraise.jpg"],
+            ["ميلك شيك موز", "Milkshake Banane", "150 MRU", "ms-banane.jpg"],
+            ["ميلك شيك مانجو", "Milkshake Mango", "150 MRU", "ms-mango.jpg"],
+            ["ميلك شيك بيستاشيو", "Milkshake Pistache", "200 MRU", "ms-pistache.jpg"],
+            ["موخيتو كلاسيك", "Mojito Classique", "100 MRU", "mojito-classic.jpg"],
+            ["موخيتو كلاسيك بلو", "Mojito Classique Bleu", "100 MRU", "mojito-blue.jpg"],
+            ["موخيتو أناناس", "Mojito Ananas", "100 MRU", "mojito-ananas.jpg"],
+            ["موخيتو فراولة", "Mojito Fraise", "150 MRU", "mojito-fraise.jpg"],
+            ["موخيتو مانجو", "Mojito Mango", "150 MRU", "mojito-mango.jpg"],
+            ["موخيتو كيوي", "Mojito Kiwi", "150 MRU", "mojito-kiwi.jpg"]
+        ]
+    },
+    {
+        id: "coffee",
+        title: "آيس كوفي ومشروبات ساخنة",
+        icon: "☕",
+        items: [
+            ["آيس كوفي", "Ice Coffee", "100 MRU", "ice-coffee.jpg"],
+            ["آيس سبانش لاتيه", "Ice Spanish Latte", "120 MRU", "spanish-latte.jpg"],
+            ["آيس لاتيه كراميل", "Ice Latte Caramel", "120 MRU", "latte-caramel.jpg"],
+            ["آيس لاتيه شوكولاتة", "Ice Latte Chocolate", "120 MRU", "latte-chocolat.jpg"],
+            ["آيس لاتيه موز", "Ice Latte Banane", "120 MRU", "latte-banane.jpg"],
+            ["آيس لاتيه لوتس", "Ice Latte Lotus", "120 MRU", "latte-lotus.jpg"],
+            ["آيس لاتيه كندر", "Ice Latte Kinder", "150 MRU", "latte-kinder.jpg"],
+            ["آيس لاتيه بيستاشيو", "Ice Latte Pistache", "150 MRU", "latte-pistache.jpg"],
+            ["إسبريسو", "Espresso", "50 MRU", "espresso.jpg"],
+            ["ماكياتو", "Macchiato", "50 MRU", "macchiato.jpg"],
+            ["نص نص", "Nos Nos", "50 MRU", "nos-nos.jpg"],
+            ["ليبتون", "Lipton", "50 MRU", "lipton.jpg"],
+            ["ليبتون حليب", "Lipton Lait", "50 MRU", "lipton-lait.jpg"],
+            ["زنجبيل", "Ginger", "50 MRU", "ginger.jpg"],
+            ["كابتشينو", "Cappuccino", "80 MRU", "cappuccino.jpg"],
+            ["شوكولاتة ساخنة", "Chocolat Chaud", "80 MRU", "hot-chocolat.jpg"]
+        ]
+    }
 ];
-const app = document.getElementById("app");
-app.innerHTML = SECTIONS.map(([title, items]) =>
-    `<h2 class="section-heading">${title}</h2>` +
-    items.map(([ar, en, price]) => {
-        const msg = encodeURIComponent(`السلام عليكم، أرغب بطلب: ${ar} (${price})`);
-        return `<div class="service-card">
-            <div class="card-top"><h3>${ar}</h3></div>
-            <div class="sub-en">${en}</div>
-            <span class="price-tag">السعر: ${price}</span>
-            <a href="https://wa.me/${PHONE}?text=${msg}" class="btn-order">اطلب الآن</a>
-        </div>`;
-    }).join("")
+
+const navTabs = document.getElementById("navTabs");
+const menuApp = document.getElementById("menuApp");
+
+navTabs.innerHTML = MENU_SECTIONS.map((sec, idx) =>
+    `<a class="nav-pill ${idx === 0 ? 'active' : ''}" href="#${sec.id}">${sec.icon} ${sec.title}</a>`
 ).join("");
+
+menuApp.innerHTML = MENU_SECTIONS.map(sec => `
+    <section class="section-block" id="${sec.id}">
+        <div class="section-head">
+            <div class="section-icon">${sec.icon}</div>
+            <h2>${sec.title}</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="grid">
+            ${sec.items.map(([ar, en, price, img]) => {
+                const msg = encodeURIComponent(`السلام عليكم، أرغب بطلب: ${ar} (${price})`);
+                return `
+                <article class="card">
+                    <div class="img-box">
+                        <img src="images/${img}" alt="${ar}" loading="lazy"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="img-placeholder">${sec.icon}</div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="item-title">${ar}</h3>
+                        <div class="item-en">${en}</div>
+                        <div class="card-footer">
+                            <span class="price-pill">${price}</span>
+                            <a class="order-btn" target="_blank" href="https://wa.me/${PHONE}?text=${msg}">اطلب</a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join("")}
+        </div>
+    </section>
+`).join("");
+
+// تفعيل الزر النشط أثناء التمرير
+const pills = document.querySelectorAll(".nav-pill");
+pills.forEach(p => {
+    p.addEventListener("click", () => {
+        pills.forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+    });
+});
 </script>
 </body>
 </html>
